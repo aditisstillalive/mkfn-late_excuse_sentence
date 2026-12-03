@@ -33,7 +33,13 @@ const candidates: { text: string; note: string }[] = [
   },
 ];
 
-const chosen = candidates[0].text;
+// Pass 2, after re-reading the brief: criterion 1 asks for a late excuse to a
+// *meeting*, so the goose now walks into this very meeting (bigger leap, aimed at
+// the room), "badge ... badged" lost its repeat, and the payoff stays last.
+const revised =
+  "Sorry I'm late, a goose stole my lanyard and walked into this meeting as me, so I've spent forty minutes convincing security I'm the real one, and they're still leaning goose.";
+
+const chosen = revised;
 
 function checkEntry(text: string): void {
   const len = [...text].length;
@@ -43,7 +49,7 @@ function checkEntry(text: string): void {
   // one sentence: a single terminal mark, and it is the last character
   const terminals = text.match(/[.!?](?=\s|$)/g) ?? [];
   if (terminals.length !== 1 || !/[.!?]$/.test(text)) throw new Error("entry is not exactly one sentence");
-  if (!/\blate\b/i.test(text)) throw new Error("entry does not read as a late excuse");
+  if (!/\blate\b/i.test(text) || !/\bmeeting\b/i.test(text)) throw new Error("entry does not read as a late-to-a-meeting excuse");
 }
 
 checkEntry(chosen);
